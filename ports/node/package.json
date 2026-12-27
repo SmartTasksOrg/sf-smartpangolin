@@ -1,6 +1,6 @@
 {
   "name": "sf-smartpangolin-check",
-  "version": "1.0.0",
+  "version": "3.0.1",
   "description": "Native Node/CI port of SmartPangolin: scan a tree for secrets in filenames & content and honour .gitignore before sharing code externally or with an LLM. Zero dependencies.",
   "bin": {
     "sf-smartpangolin-check": "bin/cli.js"
