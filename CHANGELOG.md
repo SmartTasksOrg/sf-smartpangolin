@@ -3,6 +3,17 @@
 All notable changes to SmartPangolin are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is semantic.
 
+## 3.2.1
+
+### Added
+- `plugins/smartpangolin`: a Claude plugin with the skill, built by `scripts/build_plugin.py` from the package, and
+  `.claude-plugin/marketplace.json`, so it can be installed from this repository.
+
+### Fixed
+- `--demo` from an installed package said `CLEAN (0 findings)`: the demo files were not in the wheel and a missing
+  folder counted as clean. The wheel now holds them, and `scan()` raises `FileNotFoundError` for a missing folder.
+- The public skill now also accepts keys you added with `trust` or `setup-signing` on the same computer.
+
 ## 3.2.0
 
 ### Added

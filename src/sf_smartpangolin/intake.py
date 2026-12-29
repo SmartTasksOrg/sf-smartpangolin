@@ -737,7 +737,7 @@ def build_skill(out, public=False):
     items = {"keys/allowed_signers": (head + keys).encode()}
     for p in sorted(PKG.rglob("*")):
         rel = p.relative_to(PKG).as_posix()
-        if p.is_file() and p.suffix != ".pyc" and not rel.startswith("skill/"):
+        if p.is_file() and p.suffix != ".pyc" and not rel.startswith(("skill/", "demo_repo/")):
             items["vendor/sf_smartpangolin/" + rel] = p.read_bytes()
     for p in sorted((PKG / "skill").rglob("*")):
         if p.is_file() and p.suffix != ".pyc":

@@ -1,0 +1,8 @@
+{
+  "name": "smarttasks",
+  "description": "Plugins by SmartTasks.",
+  "owner": { "name": "SmartTasks", "url": "https://github.com/SmartTasksOrg" },
+  "plugins": [
+    { "name": "smartpangolin", "source": "./plugins/smartpangolin", "description": "Check files for secrets and personal data on your request, and verify signed zips." }
+  ]
+}

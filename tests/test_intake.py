@@ -171,3 +171,11 @@ def test_attest_refuses_a_zip_with_secrets(tmp_path, capsys):
     z = make(tmp_path / "s.zip", {"a.txt": HF})
     assert run(capsys, "attest", z, "--work", tmp_path / "w")[0] == 3
     assert not Path(str(z) + ".attest.json").exists()
+
+
+def test_missing_folder_is_not_clean_and_demo_finds_something(tmp_path, capsys):
+    from sf_smartpangolin import core
+    with pytest.raises(FileNotFoundError):
+        core.scan(str(tmp_path / "nope"))
+    assert cli.main(["--demo"]) == 0
+    assert "BLOCKED" in capsys.readouterr().out
