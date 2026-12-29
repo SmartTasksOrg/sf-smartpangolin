@@ -70,9 +70,11 @@ sf-smartpangolin share --root .       # pack, scan the zip again, sign it
 The skill makes Claude check every upload with SmartPangolin before opening it. Step by step, also for macOS and
 Windows: [docs/signing.md](docs/signing.md).
 
+The same skill as a Claude plugin, which runs when you ask for it, is in [plugins/smartpangolin](plugins/smartpangolin/README.md).
+
 ## Status
 
-- **Version 3.2.0, experimental.** A deterministic secret-scanning packager with 43 tests, including red-team regression cases; [SECURITY.md](SECURITY.md#detection-scope--limitations-be-honest-with-yourself) lists what it does not detect.
+- **Version 3.2.1, experimental.** A deterministic secret-scanning packager with 43 tests, including red-team regression cases; [SECURITY.md](SECURITY.md#detection-scope--limitations-be-honest-with-yourself) lists what it does not detect.
 - **Published:** PyPI `sf-smartpangolin` (see Install). Nothing else is published.
 - **Tested:** lint, the 31 tests and a `sf-smartpangolin pack` dry run on Linux, Windows and macOS with Python 3.8, 3.10 and 3.12, on every push to master and every pull request (`.github/workflows/ci.yml`).
 - **Not tested:** Python 3.9, 3.11 and 3.13.

@@ -1,0 +1,11 @@
+{
+  "name": "smartpangolin",
+  "displayName": "SmartPangolin",
+  "version": "3.2.1",
+  "description": "Check files for secrets and personal data on your request, before Claude reads or shares them, and verify signed zips.",
+  "author": { "name": "SmartTasks", "url": "https://github.com/SmartTasksOrg" },
+  "homepage": "https://github.com/SmartTasksOrg/sf-smartpangolin",
+  "repository": "https://github.com/SmartTasksOrg/sf-smartpangolin",
+  "license": "Apache-2.0",
+  "keywords": ["secrets", "privacy", "pii", "redaction", "signing"]
+}

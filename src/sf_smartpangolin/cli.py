@@ -292,7 +292,10 @@ _TOP_LEVEL = {"-h", "--help", "--version"}
 def core_demo() -> str:
     """Smart* family demo: run the quick scanner over the bundled demo repo."""
     import os
-    d = os.path.join(os.path.dirname(__file__), "..", "..", "demo", "repo")
+    here = os.path.dirname(__file__)
+    d = os.path.join(here, "demo_repo")                     # installed package
+    if not os.path.isdir(d):
+        d = os.path.join(here, "..", "..", "demo", "repo")  # clone
     r = core.scan(d)
     lines = [f"scanned {os.path.normpath(d)}",
              f"verdict: {r.verdict}  ({len(r.findings)} findings)"]

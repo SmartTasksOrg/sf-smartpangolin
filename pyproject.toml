@@ -65,9 +65,13 @@ path = "src/sf_smartpangolin/_version.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/sf_smartpangolin"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"demo/repo" = "sf_smartpangolin/demo_repo"
+
 [tool.hatch.build.targets.sdist]
 include = [
     "src/sf_smartpangolin",
+    "demo",
     "docs",
     "examples",
     "adapters",

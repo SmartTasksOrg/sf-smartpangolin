@@ -55,6 +55,8 @@ def _decoded_variants(text: str):
 
 
 def scan(root: str) -> ScanResult:
+    if not os.path.isdir(root):      # a missing folder must never read as CLEAN
+        raise FileNotFoundError(f"no such folder: {root}")
     findings = []
     for dp, _, files in os.walk(root):
         for f in files:
