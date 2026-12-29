@@ -97,3 +97,17 @@ sf-smartpangolin init --root PATH [--force]
 ```
 
 Creates `.secret/` (git-ignored, never-shipped) and a starter `.pangolin.json`.
+
+## Signed shares and uploads
+
+```
+sf-smartpangolin setup-signing [--name NAME] [--key FILE] [--out FILE] [--no-passphrase]
+sf-smartpangolin trust NAME PUBKEY-FILE
+sf-smartpangolin share [--root PATH] [--share public|private] [--key FILE] [--no-pii] [--local]
+sf-smartpangolin attest ZIP... [--key FILE] [--no-pii] [--local]
+sf-smartpangolin intake FILE... [--trust-unsigned] [--delete-original] [--no-pii] [--local] [--work DIR]
+sf-smartpangolin check PATH... [--no-pii] [--local]
+sf-smartpangolin skill [--public] [--out FILE]
+```
+
+See [signing.md](signing.md). Exit codes: 0 usable, 2 usage or setup problem, 3 findings, 4 held.

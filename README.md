@@ -58,9 +58,21 @@ sf-smartpangolin verify extracted_source/share_archive/<name>      # checks ever
 `--max-bytes` limits each part in bytes instead. If the share needs more parts than `--max-files`, nothing is
 written and the message says which limit would fit. All options: [docs/cli.md](docs/cli.md).
 
+### Sign what you share
+
+A checksum shows that a zip has not changed; a signature shows who scanned it. From version 3.2.0:
+
+```bash
+sf-smartpangolin setup-signing        # once: makes your key and your own smartpangolin-first.skill
+sf-smartpangolin share --root .       # pack, scan the zip again, sign it
+```
+
+The skill makes Claude check every upload with SmartPangolin before opening it. Step by step, also for macOS and
+Windows: [docs/signing.md](docs/signing.md).
+
 ## Status
 
-- **Version 3.1.0, experimental.** A deterministic secret-scanning packager with 43 tests, including red-team regression cases; [SECURITY.md](SECURITY.md#detection-scope--limitations-be-honest-with-yourself) lists what it does not detect.
+- **Version 3.2.0, experimental.** A deterministic secret-scanning packager with 43 tests, including red-team regression cases; [SECURITY.md](SECURITY.md#detection-scope--limitations-be-honest-with-yourself) lists what it does not detect.
 - **Published:** PyPI `sf-smartpangolin` (see Install). Nothing else is published.
 - **Tested:** lint, the 31 tests and a `sf-smartpangolin pack` dry run on Linux, Windows and macOS with Python 3.8, 3.10 and 3.12, on every push to master and every pull request (`.github/workflows/ci.yml`).
 - **Not tested:** Python 3.9, 3.11 and 3.13.
@@ -80,7 +92,7 @@ written and the message says which limit would fit. All options: [docs/cli.md](d
 ## What's in this repo
 
 - **Core engine** — [`src/sf_smartpangolin/`](src/sf_smartpangolin/): scan() -> ScanResult. Deterministic, dependency-free.
-- **CLI** — `sf-smartpangolin pack | verify | triage | tree | purge | policy | init`, the full fail-closed packager. `sf-smartpangolin --demo` runs the quick demo; the family `scan()` API is the lightweight scanner.
+- **CLI** — `sf-smartpangolin pack | verify | triage | tree | purge | policy | init`, plus `share | attest | intake | check | setup-signing | trust | skill`, the full fail-closed packager. `sf-smartpangolin --demo` runs the quick demo; the family `scan()` API is the lightweight scanner.
 - **Language ports** — [`ports/`](ports/): native Go, Java, Node, PHP implementations that reproduce the Python reference, with a shared conformance harness.
 - **Integration kits** — [`kits/`](kits/): LangChain, LlamaIndex, function-calling, MCP, CI, and pre-commit starters.
 - **Adapters** — [`adapters/`](adapters/): GitHub Action and language adapters.

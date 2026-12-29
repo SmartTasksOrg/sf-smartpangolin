@@ -10,6 +10,9 @@ Subcommands:
   policy   print the active policy (JSON) or its fingerprint
   init     scaffold .secret/ and .pangolin.json in a repo
 
+Signed shares and uploads (see docs/signing.md): share, attest, intake, check,
+setup-signing, trust, skill. These live in intake.py.
+
 `sf-smartpangolin` with no subcommand behaves like `sf-smartpangolin pack`.
 """
 from __future__ import annotations
@@ -23,6 +26,7 @@ from pathlib import Path
 
 from . import engine
 from . import core
+from . import intake
 from ._version import __version__
 from .api import pack, resolve_layout
 from .bootstrap import maybe_reexec_in_venv
@@ -299,6 +303,9 @@ def core_demo() -> str:
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+
+    if argv and argv[0] in intake.COMMANDS:
+        return intake.main(argv)
 
     # Smart* family hooks — keep the family contract (demo/version) working
     # alongside the full `sf-smartpangolin` packager CLI. These short-circuit before the
