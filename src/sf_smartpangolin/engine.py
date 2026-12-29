@@ -715,6 +715,8 @@ def collect_candidates(root: Path, archive_dir: Path, *, focus=None, files=None,
                 continue
             if source_only and not is_source_name(f):
                 continue
+            if under_excluded((Path(cur) / f).resolve()):
+                continue
             if gi_ignored(Path(cur) / f, False):
                 continue
             out.append((Path(cur) / f).resolve())

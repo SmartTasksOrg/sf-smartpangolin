@@ -148,3 +148,13 @@ def test_manifest_never_contains_secret_values(project):
         excl = zf.read("_SHARE/EXCLUSIONS.json").decode()
     assert HF not in excl
     assert "byte" in excl        # offsets recorded instead of values
+
+
+def test_exclude_paths_covers_single_files(tmp_path):
+    from sf_smartpangolin.api import pack as api_pack
+    root = tmp_path / "p"
+    root.mkdir()
+    (root / "keep.py").write_text("a = 1\n")
+    (root / "drop.py").write_text("b = 1\n")
+    result = api_pack(root, exclude_paths=["drop.py"], rebuild_tree=True, dry_run=True)
+    assert [f["path"] for f in result.manifest["files"]] == ["keep.py"]

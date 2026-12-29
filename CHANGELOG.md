@@ -3,6 +3,25 @@
 All notable changes to SmartPangolin are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is semantic.
 
+## 3.2.0
+
+### Added
+- `share`: packs a project with `--pii`, scans the finished zip again and signs the result. `attest` does the last
+  two steps for a zip you already have.
+- `setup-signing`: makes an ed25519 signing key with `ssh-keygen` and writes your own copy of the skill, which trusts it.
+  `trust` adds another person's public key.
+- `intake`: checks an upload in quarantine and prints which file to use. A zip with a valid signature from a trusted
+  key and the same rules is accepted without a scan; anything else is scanned, and cleaned when something is found.
+- `check`: scan only, for files about to be sent.
+- `skill`: writes `smartpangolin-first.skill` from the installed code. Releases attach the public one, without keys.
+- `intake`, `check` and `attest` also find SmartTasks licence keys, NetBird tokens, encrypted private keys, bearer
+  headers and unquoted `NAME_TOKEN=value` lines. `pack` rules are unchanged.
+- [docs/signing.md](docs/signing.md): signing, step by step.
+
+### Fixed
+- `--exclude-paths` and `.pangolin.json` `exclude_paths` now also leave out single files. In a folder walk they only
+  worked for folders, so a file named there was still packed.
+
 ## 3.1.0
 
 ### Added
