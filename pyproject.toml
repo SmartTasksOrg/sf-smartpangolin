@@ -45,6 +45,8 @@ dev = [
 ]
 
 [project.urls]
+Funding = "https://smarttasks.cloud/open-source"
+"HITL merch" = "https://smarttasks.cloud/shop"
 Homepage = "https://github.com/SmartTasksOrg/sf-smartpangolin"
 Source = "https://github.com/SmartTasksOrg/sf-smartpangolin"
 Issues = "https://github.com/SmartTasksOrg/sf-smartpangolin/issues"
