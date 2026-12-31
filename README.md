@@ -273,3 +273,18 @@ SmartTasks tests this tool against live local models, not just unit fixtures. He
 
 _Source: run `20260804T134233-fad704` · 2026-08-04T13:45:23 · model(s): llama-3.1-8b-lexi-uncensored-v2 · repeats 8. Numbers reflect these model(s); output varies run-to-run, so re-run and regenerate to refresh._
 <!-- SMARTBENCH-METRICS:END -->
+
+<!-- smarttasks-funding -->
+## Supporting this work
+
+Open-source work from **[SmartTasks.Cloud](https://smarttasks.cloud)**. We give back about 80% of
+what we learn building SmartTasks - the vetted registry, [IAIso](https://github.com/SmartTasksOrg/IAISO)
+and SmartFabric - as free, open tools, and we're for keeping a **human in the loop (HITL)**. Two ways
+to keep it going:
+
+- **[Fund the work](https://smarttasks.cloud/open-source)** - one-time or monthly, any amount helps
+  keep these tools free. Already a monthly supporter? [Manage it here](https://smarttasks.cloud/open-source/manage).
+- **[Rep the crew that keeps a human in the loop](https://smarttasks.cloud/shop)** - HITL merch
+  (print-on-demand, U.S. shipping). The badge; the mission is the point.
+
+Prefer not to spend anything? Sign up for updates on the same page - and share the work.
